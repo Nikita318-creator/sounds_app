@@ -49,6 +49,7 @@
           </div>
           <p class="install__lead">Тогда оно будет открываться сразу на весь экран, как обычное приложение, а иконка всегда будет под рукой. Это бесплатно и займёт полминуты.</p>
           <p class="install__warn"${warn ? '' : ' hidden'}>${warn}</p>
+          <button class="install__later">Продолжить в браузере</button>
           <div class="install__tabs">
             <button class="install__tab" data-tab="ios">iPhone / iPad</button>
             <button class="install__tab" data-tab="android">Android</button>
@@ -64,7 +65,6 @@
             <li>Подтвердите. Иконка появится на главном экране — запускайте приложение оттуда.</li>
           </ol>
           <button class="install__go" hidden>Установить сейчас</button>
-          <button class="install__later">Продолжить в браузере</button>
         </div>`;
       setImg($('.install__icon', node), 'Gemini_Generated_Image_x0p916x0p916x0p9-1024');
 
