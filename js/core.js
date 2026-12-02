@@ -37,12 +37,12 @@ const A = {
 };
 const nameVariants = n => [...new Set([n.normalize('NFC'), n.normalize('NFD')])];
 
-function setImg(img, name) {
+function setImg(img, name, onFail) {
   const urls = [];
   nameVariants(name).forEach(n => CONFIG.IMG_EXTS.forEach(e => urls.push(A.img(n, e))));
   const next = () => {
     const u = urls.shift();
-    if (!u) { img.onerror = null; console.warn('Картинка не найдена:', name); return; }
+    if (!u) { img.onerror = null; console.warn('Картинка не найдена:', name); if (onFail) onFail(); return; }
     img.src = u;
   };
   img.onerror = next;

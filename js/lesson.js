@@ -190,19 +190,29 @@
     el.innerHTML = `
       ${topButtons()}
       <div class="video-box video-box--framed"></div>
-      <img class="word-img" alt="" draggable="false">
+      <div class="word-box">
+        <img class="word-img" alt="" draggable="false">
+      </div>
       <div class="words-row">
         <button class="sound-btn sound-btn--red" data-b1 aria-label="Звук 1">${ICON.vol1}</button>
         <button class="sound-btn sound-btn--red" data-b3 aria-label="Звук 2" disabled>${ICON.vol2}</button>
       </div>`;
     wireTopButtons(el);
 
-    const b1 = $('[data-b1]', el), b3 = $('[data-b3]', el), img = $('.word-img', el);
+    const b1 = $('[data-b1]', el), b3 = $('[data-b3]', el);
+    const img = $('.word-img', el);
+
+    // Показать картинку; если файла нет — просто пусто (без значка «битой картинки»)
+    function showPic(name) {
+      img.hidden = false;
+      img.removeAttribute('src');
+      setImg(img, name, () => { img.hidden = true; });
+    }
     const video = makeVideo(scope);
     $('.video-box', el).appendChild(video);
     loadVideo(video, 'monkeyVidShort');
     video.addEventListener('ended', () => rewindVideo(video));
-    setImg(img, 'slogImage' + L);
+    showPic('slogImage' + L);
     const hand = createHand(el, scope);
     scope.timeout(() => hand.show(b1), 80);
 
@@ -246,10 +256,10 @@
       if (circle) {                                         // слово 1 -> слово 2
         hand.show(b1, { slide: true });
         rect = true;
-        setImg(img, `wordImage${L}2`);
+        showPic(`wordImage${L}2`);
         return;
       }
-      setImg(img, 'wordImage' + L);                         // слоги -> слово 1: кнопки зеленеют и «квадратнеют»
+      showPic('wordImage' + L);                             // слоги -> слово 1: кнопки зеленеют и «квадратнеют»
       b1.classList.add('is-word');
       b3.classList.add('is-word');
       scope.timeout(() => {
