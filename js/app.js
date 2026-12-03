@@ -4,17 +4,12 @@
    ===================================================================== */
 
 (() => {
-
+  const INSTALL_WARN = 'Надёжнее всего открывать через браузер Safari или Chrome.';
 
   /* ---------- Окно «Добавь на главный экран» (показывается при КАЖДОМ запуске из браузера) ---------- */
   const Install = (() => {
     const ua = navigator.userAgent || '';
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
-    // iOS: у обычного Safari и Chrome в UA есть «Safari/», у встроенных браузеров (Telegram, Instagram…) — нет
-    const inApp = /Telegram|Instagram|FBAN|FBAV|FB_IAB|VKClient|VKAndroidApp|VKontakte|TikTok|musical_ly|Bytedance|MicroMessenger|OKApp|; wv\)/i.test(ua)
-      || (isIOS && !/Safari\//.test(ua));
-    const iosNotSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
     let deferred = null, node = null;
 
     const isStandalone = () =>
@@ -38,9 +33,6 @@
       node.className = 'install';
       node.setAttribute('role', 'dialog');
       node.setAttribute('aria-modal', 'true');
-      let warn = '';
-      if (inApp) warn = 'Сейчас сайт открыт внутри другого приложения (мессенджер или соцсеть). Сначала откройте его в браузере: нажмите «⋯» или «⋮» → «Открыть в Safari» / «Открыть в Chrome». Потом добавьте на главный экран.';
-      else if (iosNotSafari) warn = 'На iPhone надёжнее всего добавлять через Safari. Если не получается — откройте эту ссылку в Safari.';
       node.innerHTML = `
         <div class="install__sheet">
           <div class="install__head">
@@ -48,7 +40,7 @@
             <h2 class="install__title">Добавьте приложение на главный экран</h2>
           </div>
           <p class="install__lead">Тогда оно будет открываться сразу на весь экран, как обычное приложение, а иконка всегда будет под рукой. Это бесплатно и займёт полминуты.</p>
-          <p class="install__warn"${warn ? '' : ' hidden'}>${warn}</p>
+          <p class="install__warn">${INSTALL_WARN}</p>
           <button class="install__later">Продолжить в браузере</button>
           <div class="install__tabs">
             <button class="install__tab" data-tab="ios">iPhone / iPad</button>
