@@ -4,7 +4,7 @@
    ===================================================================== */
 
 (() => {
-  const INSTALL_WARN = 'Надёжнее всего открывать через браузер Safari или Chrome.';
+  const INSTALL_WARN = 'Надёжнее всего открывать через браузер Safari или Chrome. Если вы открыли ссылку внутри мессенджера или соцсети, нажмите «⋯» или «⋮» → «Открыть в браузере» (Safari / Chrome). Потом добавьте на главный экран по инструкции ниже:';
 
   /* ---------- Окно «Добавь на главный экран» (показывается при КАЖДОМ запуске из браузера) ---------- */
   const Install = (() => {
@@ -40,8 +40,9 @@
             <h2 class="install__title">Добавьте приложение на главный экран</h2>
           </div>
           <p class="install__lead">Тогда оно будет открываться сразу на весь экран, как обычное приложение, а иконка всегда будет под рукой. Это бесплатно и займёт полминуты.</p>
-          <p class="install__warn">${INSTALL_WARN}</p>
+          <span class="install__or">или</span>
           <button class="install__later">Продолжить в браузере</button>
+          <p class="install__warn">${INSTALL_WARN}</p>
           <div class="install__tabs">
             <button class="install__tab" data-tab="ios">iPhone / iPad</button>
             <button class="install__tab" data-tab="android">Android</button>
